@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>claude-seo Prompt Pack · Build, Optimize & Publish a Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f5eee0; --surface:#fffdf9; --ink:#322d24; --soft:#5f594c; --muted:#938c79;
+    --clay:#c47a4b; --clay-soft:rgba(196,122,75,.12);
+    --moss:#7e8b54; --moss-soft:rgba(126,139,84,.13);
+    --honey:#b88a26; --honey-soft:rgba(202,165,74,.14);
+    --line:rgba(50,45,36,.12);
+    --shadow:0 1px 2px rgba(60,45,25,.05), 0 6px 22px rgba(120,95,55,.07);
+    --shadow-h:0 2px 4px rgba(60,45,25,.06), 0 12px 30px rgba(120,95,55,.12);
+    --serif:'Fraunces',Georgia,serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1000px 640px at 88% -8%, rgba(196,122,75,.10), transparent 60%),
+      radial-gradient(960px 720px at -8% 104%, rgba(126,139,84,.13), transparent 60%),
+      linear-gradient(170deg,#f8f2e6 0%, #f2e8d6 100%) fixed;
+    color:var(--ink); font-family:var(--sans); line-height:1.58; -webkit-font-smoothing:antialiased;
+  }
+
+  .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;
+    padding:14px clamp(18px,5vw,40px);background:rgba(248,242,230,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .top .mk{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--soft);margin-right:auto}
+  .top .mk b{color:var(--clay)}
+  .pbtn{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 15px;cursor:pointer;
+    box-shadow:var(--shadow);transition:.16s}
+  .pbtn:hover{box-shadow:var(--shadow-h);transform:translateY(-1px)}
+
+  .wrap{max-width:880px;margin:0 auto;padding:54px clamp(20px,5vw,40px) 130px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--clay);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .kicker::before{content:"";width:28px;height:2px;background:var(--clay);border-radius:2px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.4vw,56px);line-height:1.04;
+    letter-spacing:-.015em;color:var(--ink)}
+  .intro{color:var(--soft);font-size:17.5px;margin:22px 0 0;max-width:64ch}
+  .intro b{color:var(--ink);font-weight:600}
+  .intro .cmd{font-family:var(--mono);color:var(--clay);font-size:.9em}
+
+  .toc{display:flex;flex-wrap:wrap;gap:9px;margin:34px 0 6px}
+  .toc a{font-family:var(--mono);font-size:12px;color:var(--soft);text-decoration:none;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;transition:.16s;box-shadow:0 1px 2px rgba(60,45,25,.04)}
+  .toc a:hover{border-color:var(--clay);color:var(--ink);transform:translateY(-1px)}
+  .toc a b{color:var(--clay)}
+  .toc a.ph b{color:var(--moss)}
+
+  .setup{list-style:none;display:grid;gap:11px;margin:16px 0 0}
+  .setup li{position:relative;padding-left:28px;color:var(--soft);font-size:16.5px}
+  .setup li::before{content:"▸";position:absolute;left:0;color:var(--moss);font-family:var(--mono)}
+  .setup b{color:var(--ink);font-weight:600}
+
+  h2{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:25px;letter-spacing:-.01em;
+    margin:54px 0 22px;padding-top:26px;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px}
+  h2 .ci{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--clay);background:var(--clay-soft);
+    border-radius:9px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0 9px}
+  h2.phase .ci{color:#fff;background:var(--moss);letter-spacing:.02em}
+
+  .pre{color:var(--soft);font-size:15.5px;margin:0 0 20px;background:var(--moss-soft);
+    border:1px solid rgba(126,139,84,.25);border-radius:12px;padding:14px 18px}
+  .pre b{color:var(--ink);font-weight:600}
+
+  .p{margin:0 0 18px}
+  .p .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .p .h .num{font-family:var(--mono);color:var(--clay);font-weight:600;font-size:13.5px;min-width:26px}
+  .p .h .t{font-family:var(--sans);font-size:16px;color:var(--ink);font-weight:600}
+
+  .cmd,.say{position:relative;cursor:pointer;box-shadow:var(--shadow);transition:.16s}
+  .cmd:hover,.say:hover{box-shadow:var(--shadow-h);transform:translateY(-1px)}
+  .cmd{font-family:var(--mono);font-size:15.5px;font-weight:600;color:#9a5a2e;background:var(--clay-soft);
+    border:1px solid rgba(196,122,75,.32);border-left:3px solid var(--clay);border-radius:12px;
+    padding:13px 52px 13px 17px;letter-spacing:-.01em}
+  .cmd::before{content:"$ ";color:var(--clay);opacity:.6}
+  .say{font-size:15.5px;line-height:1.58;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);border-left:3px solid var(--moss);border-radius:12px;
+    padding:13px 52px 13px 17px;margin-top:9px}
+  .say.solo{margin-top:0}
+  .say.solo::before{content:"› ";font-family:var(--mono);color:var(--moss);font-weight:600}
+  .say .sl{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--muted);margin-right:9px}
+  .copy{position:absolute;right:12px;top:11px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:4px 8px;background:var(--bg)}
+  .cmd:hover .copy{color:var(--clay);border-color:var(--clay)}
+  .say:hover .copy{color:var(--moss);border-color:var(--moss)}
+  .copied .copy{color:#fff !important;background:var(--moss);border-color:var(--moss) !important}
+
+  .note{color:var(--muted);font-size:15px;font-style:italic;margin:6px 0 18px}
+
+  .callout{border:1px solid rgba(202,165,74,.4);border-left:3px solid var(--honey);background:var(--honey-soft);
+    border-radius:14px;padding:18px 22px;margin:10px 0 4px;box-shadow:var(--shadow)}
+  .callout .ct{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--honey);
+    text-transform:uppercase;margin-bottom:14px}
+  .callout ul{list-style:none;display:grid;gap:12px}
+  .callout li{position:relative;padding-left:24px;color:var(--soft);font-size:15px;line-height:1.55}
+  .callout li::before{content:"!";position:absolute;left:3px;top:0;color:var(--honey);font-family:var(--mono);font-weight:700}
+  .callout strong{color:var(--ink);font-weight:600}
+
+  .tips{list-style:none;display:grid;gap:11px;margin-top:8px}
+  .tips li{position:relative;padding-left:26px;color:var(--soft);font-size:16.5px}
+  .tips li::before{content:"•";position:absolute;left:5px;color:var(--clay);font-size:20px;line-height:1}
+  .foot{margin-top:54px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .foot b{color:var(--clay)}
+
+  @media print{
+    @page{margin:14mm}
+    .top{display:none}
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    .toc{display:none}
+    .cmd,.say,.pbtn,.toc a,.callout{box-shadow:none}
+    .cmd,.say{transform:none}
+    .copy{display:none}
+    .p,.setup li,.callout{page-break-inside:avoid}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="mk"><b>›</b> claude-seo · prompt pack</div>
+  <button class="pbtn" id="dlmd">Save .md</button>
+  <button class="pbtn" id="dltxt">Save .txt</button>
+  <button class="pbtn" onclick="window.print()">Save PDF</button>
+</div>
+
+<div class="wrap">
+  <div class="kicker">claude-seo · Prompt Pack</div>
+  <h1>Build, optimize &amp;<br/>publish a website.</h1>
+  <p class="intro">Run these in Claude Code one at a time. Where there's a <b>/command</b>, that's the one
+     to run, just swap the <b>[brackets]</b> for your own. No command? Say the line under it. Both work,
+     the command is faster. Click anything to copy it.</p>
+  <p class="intro" style="margin-top:12px">Built around <b>claude-seo</b>, the skill that sets up,
+     optimizes, and ranks the site. Install it first. One step uses <b>claude-ads</b> for brand colors and
+     voice, and it's optional.</p>
+  <p class="intro" style="margin-top:12px">In the video we use <b>claude-ads.md</b> as the example site.
+     The same steps work for any product, service, or skill.</p>
+
+  <nav class="toc" id="toc"></nav>
+
+  <h2 id="c0"><span class="ci">0</span> Before you start</h2>
+  <ul class="setup">
+    <li>Install <b>claude-seo</b>.</li>
+    <li>Pick your thing: a product, a service, a skill, a business. Keep the real info in one place (a repo, a doc, or a page).</li>
+    <li>Grab a template you like from v0.dev and drop the folder into your project.</li>
+    <li>Open Claude Code inside that folder.</li>
+  </ul>
+
+  <div id="doc"></div>
+
+  <h2 id="ctips"><span class="ci">★</span> Tips</h2>
+  <ul class="tips">
+    <li>Run the <b>/command</b> when there is one, it's faster and more exact.</li>
+    <li>No command? Just say the line. Plain talk works.</li>
+    <li>One step at a time.</li>
+    <li>If something looks off, just tell Claude what you want instead.</li>
+    <li>Swap the example pages, colors, and topics for whatever fits your thing.</li>
+    <li>One strong, relevant backlink plus a clean site goes a long way.</li>
+  </ul>
+
+  <div class="foot"><b>›</b> Share freely. Built with Claude Code and claude-seo.</div>
+</div>
+
+<script>
+const DATA = [
+ { label:"1", cat:"Strategy and plan", items:[
+   {n:"1", t:"Make the page plan", p:"Read [my repo or doc] and the template in this folder. Plan the pages this site needs. Show me the plan before you build."},
+   {n:"2", t:"Get an SEO plan", cmd:"/seo plan [saas | local | ecommerce | agency | publisher]", p:"Make me an SEO plan for [my type of business]."},
+   {n:"3", t:"Find the keywords", cmd:"/seo cluster [my main topic]", p:"Find the keywords and topic groups for [my main topic]."},
+   {n:"4", t:"Set the audience", p:"This site is for [who it's for]. Write every page for them. Lead with what they care about most."},
+ ]},
+ { label:"2", cat:"Build the pages", items:[
+   {n:"5", t:"Keep the template", p:"Keep this template's layout. We're swapping the placeholder text, images, and links for our own."},
+   {n:"6", t:"Write the hero", p:"Write the hero. One bold line about [main benefit], a clear subline, and two buttons."},
+   {n:"7", t:"Build the homepage", p:"Build the homepage from [my repo or doc]. Real info, real numbers, no hype. Match the template's layout."},
+   {n:"8", t:"Build the other pages", p:"Now build the rest of the pages from the plan: [list your pages, like features, pricing, about, contact]."},
+   {n:"9", t:"See it", p:"Start the preview so I can see it."},
+ ]},
+ { label:"3", cat:"Write the content", items:[
+   {n:"10", t:"Brief each page", cmd:"/seo content-brief [page topic]", p:"Give me a brief for the [page] page: what to say and what to rank for."},
+   {n:"11", t:"Add an FAQ", p:"Add an FAQ that answers the real questions [audience] asks before they buy."},
+   {n:"12", t:"Add proof", p:"Add a section for proof: stars, numbers, reviews, logos, whatever is real."},
+   {n:"13", t:"Add a comparison page", cmd:"/seo competitor-pages [url]", p:"Add a page comparing us to [alternative]. Honest, clear, with a simple table."},
+   {n:"14", t:"Tighten the copy", p:"Read every page and tighten the copy. Short, clear, benefit first. Cut the fluff."},
+ ]},
+ { label:"4", cat:"Links and navigation", items:[
+   {n:"15", t:"Wire the links", p:"Add a menu, connect every page, and fix anything broken. Keep my outside links as buttons."},
+   {n:"16", t:"Add internal links", cmd:"/seo cluster", p:"Use the keyword groups to link related pages to each other."},
+ ]},
+ { label:"5", cat:"Brand and visuals", items:[
+   {n:"17", t:"Pull your brand (optional)", cmd:"/ads dna [my site or repo]", p:"Pull my brand: colors, fonts, and voice.", note:"Optional, uses the claude-ads skill."},
+   {n:"18", t:"Brand pass", p:"Match my brand: [your colors], [your vibe]. Keep it clean and simple."},
+   {n:"19", t:"Images and alt text", cmd:"/seo images [url]", p:"Add a logo icon and a social preview image. Add a short description to every image."},
+   {n:"20", t:"Make an image", cmd:"/seo image-gen og", p:"Make a social preview image for [page]."},
+ ]},
+ { label:"6", cat:"On-page SEO", items:[
+   {n:"21", t:"Titles and descriptions", p:"Write a unique title and short description for every page. Clear, and built around the keyword."},
+   {n:"22", t:"Check a page", cmd:"/seo page [url]", p:"Check the [page] for on-page SEO and fix what's weak."},
+   {n:"23", t:"Add structured data", cmd:"/seo schema [url]", p:"Add the structured data for the site, the business, and the product. Put it in the page source."},
+ ]},
+ { label:"7", cat:"Technical SEO", items:[
+   {n:"24", t:"Technical check", cmd:"/seo technical [url]", p:"Run a technical check and fix the crawl, speed, and mobile issues."},
+   {n:"25", t:"Site map and crawl files", cmd:"/seo sitemap generate", p:"Make the site map and the crawler files. Let the AI search bots in too."},
+ ]},
+ { label:"8", cat:"AI search (GEO)", items:[
+   {n:"26", t:"Make it AI-search ready", cmd:"/seo geo [url]", p:"Make it ready for AI search: a clear answer near the top, question-style headings, and short sections that are easy to quote."},
+ ]},
+ { label:"9", cat:"Quality", items:[
+   {n:"27", t:"Mobile, speed, access", p:"Check it on mobile and fix anything that breaks. Make it fast and easy to read."},
+   {n:"28", t:"Content quality", cmd:"/seo content [url]", p:"Check the content for trust and depth, and flag any thin pages."},
+ ]},
+ { label:"10", cat:"Audit and fix (during the build)", items:[
+   {n:"29", t:"Full audit", cmd:"/seo audit [url]", p:"Run a full SEO audit on the site."},
+   {n:"30", t:"Fix what it finds", p:"Fix everything it found, then run the audit again.", note:"Repeat 29 and 30 until it comes back clean."},
+ ]},
+
+ { phase:true, label:"A", cat:"Final verification (before you host anything)", items:[
+   {n:"A1", t:"Full audit", cmd:"/seo audit [url]", p:"Run a full SEO and quality audit on the whole site. List everything that's wrong, grouped by priority, blockers first. Don't fix anything yet, just show me the report."},
+   {n:"A2", t:"Technical and crawl check", cmd:"/seo technical [url]", p:"Run a technical check: crawlability, speed, mobile, broken links, redirects, and console errors. Tell me what would stop this from ranking or loading."},
+   {n:"A3", t:"Links and navigation", p:"Check every internal and external link on the site. Flag anything broken, any 404, any link pointing at localhost or a placeholder. Make sure the menu reaches every page."},
+   {n:"A4", t:"Meta, schema, and titles", cmd:"/seo schema [url]", p:"Verify every page has a unique title and description built around its keyword, and that the structured data (site, business, product) is present in the page source. List any page that's missing them."},
+   {n:"A5", t:"Content and AI-search readiness", cmd:"/seo content [url] then /seo geo [url]", p:"Check the content for depth and trust, flag any thin pages, and confirm each page has a clear answer near the top with question-style headings so AI search can quote it."},
+   {n:"A6", t:"Fix loop", p:"Fix everything the audit and checks found, then run the full audit again. Repeat until it comes back clean.", note:"Run A6 as many times as it takes. Same idea as steps 29 and 30."},
+   {n:"A7", t:"Save a baseline", cmd:"/seo drift baseline", p:"Save a baseline of the current state now, so we can catch any drops after launch."},
+   {n:"A8", t:"Production build", p:"Build the site for production and fix any build errors. Show me the output folder and confirm it builds with zero errors.", note:"Don't move to Phase B until A8 is green."},
+ ]},
+
+ { phase:true, label:"B", cat:"Deploy to Railway (CLI)",
+   pre:"Heads-up: <b>railway login</b> opens a browser, so Claude Code can't do that step for you. You click through it yourself. Everything else it can run.",
+   items:[
+   {n:"B1", t:"Install and log in", cmd:"npm i -g @railway/cli", p:"Install the Railway CLI globally if it isn't here already. Then give me the exact command to log in, and pause so I can authenticate in my browser. If browser login won't work here, use the browserless login flow and show me the pairing code and URL."},
+   {n:"B2", t:"Create the project and deploy", cmd:"railway init then railway up", p:"I'm logged in. Run railway init to create a new project for this site, then railway up to deploy the production build. When it finishes, give me the temporary up.railway.app URL and confirm the build and deploy both succeeded."},
+   {n:"B3", t:"Smoke test the live URL", p:"Open the railway.app URL and check the homepage and every main page load, links work, and there are no console errors on the live deploy. Report anything broken that didn't show up locally."},
+ ],
+   post:"Prefer deploy-on-push? Connect the GitHub repo in the Railway dashboard instead, then every push auto-builds. The CLI path above is the direct one." },
+
+ { phase:true, label:"C", cat:"Connect your domain",
+   pre:"Do this after B2. Railway won't show domain options until the service is live and listening, and services don't get a domain automatically. You generate one once Railway sees the service is listening.",
+   items:[
+   {n:"C1", t:"Add the domains and get the records", p:"Add two custom domains to my Railway service: [your domain] and www.[your domain]. For each one, print the exact records Railway returns, the CNAME target and the TXT verification record, with the host or name and the value spelled out, so I can paste them into my DNS host. Then tell me which record type to use for the bare root versus the www subdomain."},
+   {n:"C2", t:"Verify after you set DNS", p:"I've added the records at my registrar. Check whether [your domain] and www.[your domain] resolve to Railway yet, and whether the SSL certificate has been issued. If it's still pending, tell me exactly what's missing or misconfigured."},
+ ],
+   callout:{ title:"Read this before Phase C: root-domain gotchas", bullets:[
+     "**You need both records, not just the CNAME.** Railway gives you a CNAME and a TXT record, and both are required. If the TXT is missing, the domain can return a 404 even after the CNAME resolves.",
+     "**A bare root domain usually can't take a CNAME.** A root or apex domain (like example.com, or a .md root) often can't hold a CNAME. If your DNS host supports ALIAS, ANAME, or CNAME flattening at the root, use that with Railway's CNAME target. If it doesn't, point www at Railway with a CNAME and redirect the root to www at your host. That's why C1 adds both domains.",
+     "**If your host runs a proxy or CDN, turn it off for these records.** Railway routes through its own edge, so a proxy in front causes double-proxying. Disable it for the Railway records.",
+     "**Give it time.** DNS propagation plus the SSL certificate can take a while, and some registrars are slow. Don't panic if C2 says pending for a bit.",
+     "**Billing.** Railway is usage-based starting around $5 a month, so set up billing or the deploy stays limited.",
+   ]} },
+
+ { label:"11", cat:"Index and authority", items:[
+   {n:"31", t:"Add the basics", p:"Add the search verification and analytics to every page."},
+   {n:"32", t:"Submit to search", cmd:"/seo google", p:"Help me submit the site map and request indexing.", note:"Then: do the same in Bing and Yandex."},
+   {n:"33", t:"Connect your backlink", p:"Update [my repo or main page] to link to [my new site]."},
+   {n:"34", t:"Check backlinks", cmd:"/seo backlinks [url]", p:"Check my backlinks and show me the easy wins."},
+ ]},
+ { label:"12", cat:"Keep it ranking", items:[
+   {n:"35", t:"Watch for drops", cmd:"/seo drift compare [url]", p:"Compare against the baseline and tell me what changed."},
+   {n:"36", t:"Refresh content", p:"Update the oldest pages with fresh info and new dates."},
+ ]},
+];
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const attr = s => esc(s).replace(/"/g,'&quot;');
+const bold = s => s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const idOf = sec => (sec.phase ? 'p'+sec.label : 'c'+sec.label);
+
+let html='', toc='<a href="#c0"><b>0</b> Before you start</a>';
+DATA.forEach(sec=>{
+  const id = idOf(sec);
+  toc += `<a class="${sec.phase?'ph':''}" href="#${id}"><b>${sec.label}</b> ${esc(sec.cat).split('(')[0].trim()}</a>`;
+  html += `<h2 id="${id}" class="${sec.phase?'phase':''}"><span class="ci">${sec.phase?'Phase ':''}${sec.label}</span> ${esc(sec.cat)}</h2>`;
+  if(sec.pre) html += `<p class="pre">${sec.pre}</p>`;
+  sec.items.forEach(it=>{
+    html += `<div class="p"><div class="h"><span class="num">${esc(it.n)}</span><span class="t">${esc(it.t)}</span></div>`;
+    if(it.cmd){
+      html += `<div class="cmd copyable" data-copy="${attr(it.cmd)}">${esc(it.cmd)}<span class="copy">copy</span></div>`
+           +  `<div class="say copyable" data-copy="${attr(it.p)}"><span class="sl">or say</span>${esc(it.p)}<span class="copy">copy</span></div>`;
+    } else {
+      html += `<div class="say solo copyable" data-copy="${attr(it.p)}">${esc(it.p)}<span class="copy">copy</span></div>`;
+    }
+    html += `</div>`;
+    if(it.note) html += `<p class="note">${esc(it.note)}</p>`;
+  });
+  if(sec.post) html += `<p class="note">${esc(sec.post)}</p>`;
+  if(sec.callout){
+    html += `<div class="callout"><div class="ct">${esc(sec.callout.title)}</div><ul>`
+         +  sec.callout.bullets.map(b=>`<li>${bold(esc(b))}</li>`).join('') + `</ul></div>`;
+  }
+});
+toc += '<a href="#ctips"><b>★</b> Tips</a>';
+document.getElementById('doc').innerHTML = html;
+document.getElementById('toc').innerHTML = toc;
+
+document.querySelectorAll('.copyable').forEach(el=>{
+  el.addEventListener('click',()=>{
+    navigator.clipboard?.writeText(el.getAttribute('data-copy'));
+    el.classList.add('copied');
+    const c=el.querySelector('.copy'); c.textContent='copied';
+    setTimeout(()=>{ el.classList.remove('copied'); c.textContent='copy'; },1100);
+  });
+});
+
+// ---- export to .md / .txt ----
+const META = {
+ title:"claude-seo Prompt Pack · Build, Optimize & Publish a Website",
+ intro:[
+  "Copy these and run them in Claude Code one at a time. Where there's a /command, that's the one to run, swap the [brackets] for your own. No command? Just say the line under it. Both work, the command is faster.",
+  "Built around claude-seo, the skill that sets up, optimizes, and ranks the site. Install it first. One step uses claude-ads for brand colors and voice, it's optional.",
+  "In the video we use claude-ads.md as the example site. The same steps work for any product, service, or skill, just swap the brackets for your own.",
+ ],
+ setup:[
+  "Install claude-seo.",
+  "Pick your thing: a product, a service, a skill, a business. Keep the real info in one place (a repo, a doc, or a page).",
+  "Grab a template you like from v0.dev and drop the folder into your project.",
+  "Open Claude Code inside that folder.",
+ ],
+ tips:[
+  "Run the /command when there is one, it's faster and more exact.",
+  "No command? Just say the line. Plain talk works.",
+  "One step at a time.",
+  "If something looks off, just tell Claude what you want instead.",
+  "Swap the example pages, colors, and topics for whatever fits your thing.",
+  "One strong, relevant backlink plus a clean site goes a long way.",
+ ],
+};
+const stripH = s => s.replace(/<\/?b>/g,'**');
+function buildMD(){
+  let m = `# ${META.title}\n\n` + META.intro.join('\n\n') + '\n\n---\n\n';
+  m += '## 0. Before you start\n';
+  META.setup.forEach(s=> m += `- ${s}\n`);
+  m += '\n---\n\n';
+  DATA.forEach(sec=>{
+    m += (sec.phase ? `## Phase ${sec.label} · ${sec.cat}` : `## ${sec.label}. ${sec.cat}`) + '\n\n';
+    if(sec.pre) m += stripH(sec.pre) + '\n\n';
+    sec.items.forEach(it=>{
+      m += `**${it.n}. ${it.t}**\n`;
+      if(it.cmd) m += `\`${it.cmd}\`\n`;
+      m += `> ${it.cmd ? 'or say: ' : ''}${it.p}\n`;
+      if(it.note) m += `\n${it.note}\n`;
+      m += '\n';
+    });
+    if(sec.post) m += sec.post + '\n\n';
+    if(sec.callout){
+      m += `### ${sec.callout.title}\n`;
+      sec.callout.bullets.forEach(b=> m += `- ${b}\n`);
+      m += '\n';
+    }
+    m += '---\n\n';
+  });
+  m += '## Tips\n';
+  META.tips.forEach(t=> m += `- ${t}\n`);
+  return m;
+}
+const buildTXT = () => buildMD()
+  .replace(/^#{1,6}\s/gm,'').replace(/\*\*/g,'').replace(/`/g,'')
+  .replace(/^>\s?/gm,'').replace(/^---$/gm,'').replace(/\n{3,}/g,'\n\n');
+function dl(name,text,type){
+  const b=new Blob([text],{type}); const u=URL.createObjectURL(b);
+  const a=document.createElement('a'); a.href=u; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u);
+}
+document.getElementById('dlmd').onclick = ()=> dl('prompt-pack.md', buildMD(), 'text/markdown;charset=utf-8');
+document.getElementById('dltxt').onclick = ()=> dl('prompt-pack.txt', buildTXT(), 'text/plain;charset=utf-8');
+</script>
+</body>
+</html>
