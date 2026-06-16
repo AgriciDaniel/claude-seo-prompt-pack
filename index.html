@@ -37,7 +37,7 @@
   .top .mk b{color:var(--clay)}
   .pbtn{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink);
     background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 15px;cursor:pointer;
-    box-shadow:var(--shadow);transition:.16s}
+    box-shadow:var(--shadow);transition:.16s;display:inline-flex;align-items:center;text-decoration:none}
   .pbtn:hover{box-shadow:var(--shadow-h);transform:translateY(-1px)}
 
   .wrap{max-width:880px;margin:0 auto;padding:54px clamp(20px,5vw,40px) 130px}
@@ -133,7 +133,7 @@
   <div class="mk"><b>›</b> claude-seo · prompt pack</div>
   <button class="pbtn" id="dlmd">Save .md</button>
   <button class="pbtn" id="dltxt">Save .txt</button>
-  <button class="pbtn" onclick="window.print()">Save PDF</button>
+  <a class="pbtn" href="prompt-pack.pdf" download>Download PDF</a>
 </div>
 
 <div class="wrap">
